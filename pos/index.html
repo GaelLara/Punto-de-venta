@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Punto de Venta</title>
+
+<style>
+body{
+    font-family: Georgia, serif;
+    background-color: #f2f2f2;
+}
+
+.estilo_logo {
+    width: 100%;
+    max-width: 60px;
+    position: absolute;
+    left: 20px;
+    top: 20px;
+}
+
+.titulo_principal {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.formulario{
+    text-align: center;
+    margin: 20px;
+}
+
+.formulario input{
+    padding: 8px;
+    font-size: 16px;
+    margin: 5px;
+}
+
+.formulario button{
+    padding: 8px 15px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.contenedor {
+    font-size: 22px;
+    height: 60vh;
+    overflow-y: auto;
+    border: 1px solid black;
+    margin: 20px;
+    background-color: white;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td{
+    padding: 10px;
+    border-bottom: 1px solid black;
+}
+
+td:nth-child(2),
+td:nth-child(3),
+td:nth-child(4){
+    text-align: right;
+}
+
+tfoot{
+    font-weight: bold;
+    font-size: 24px;
+    background-color: #e6e6e6;
+}
+
+/* ===== BARRA DE ICONOS ===== */
+
+.barra-iconos{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    margin-top: 10px;
+}
+
+.barra-iconos img{
+    width: 90px;
+    height: 90px;
+    border: 1px solid black;
+    padding: 10px;
+    background-color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.barra-iconos img:hover{
+    background-color: #e6e6e6;
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<img src="./img/abarrotes_img.png" class="estilo_logo">
+
+<div class="titulo_principal">
+    <h1>Tienda Sonora</h1>
+    <h2>Saldras de sonora pero sonora no saldra de ti</h2>
+</div>
+
+<div class="formulario">
+    <input type="text" id="codigo" placeholder="Código Producto">
+    <input type="number" id="cantidad" placeholder="Cantidad">
+    <button onclick="agregarProducto()">Agregar</button>
+</div>
+
+<div class="contenedor">
+    <table>
+
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody id="tablaProductos"></tbody>
+
+        <tfoot>
+            <tr>
+                <td colspan="3">TOTAL</td>
+                <td id="totalGeneral">$0.00</td>
+            </tr>
+        </tfoot>
+
+    </table>
+</div>
+
+<!-- ===== ICONOS ABAJO ===== -->
+
+<div class="barra-iconos">
+    <img src="./img/cambiar.png" alt="Cambiar">
+    <img src="./img/cancelar.png" alt="Cancelar">
+    <img src="./img/devolucion.png" alt="Devolución">
+    <img src="./img/configuracion.png" alt="Configuración">
+    <img src="./img/pago.png" alt="Pago">
+</div>
+
+<script>
+
+const productos = [
+    ["1001", "Sabritas Original 45g", 21.00],
+    ["1002", "Coca-Cola 600 ml", 20.00],
+    ["1003", "Rastrillo Gillette Prestobarba", 24.99],
+    ["1004", "Chicles Trident", 2.00],
+    ["1005", "Leche Lala 1L", 25.50],
+    ["1006", "Pan Bimbo Blanco Chico", 38.00],
+    ["1007", "Huevo Blanco 18 piezas", 58.00],
+    ["1008", "Arroz Verde Valle 1kg", 29.90],
+    ["1009", "Frijol Pinto 1kg", 32.00],
+    ["1010", "Aceite Capullo 900ml", 42.00],
+    ["1011", "Atún Dolores en Agua", 18.50],
+    ["1012", "Mayonesa McCormick 390g", 36.00],
+    ["1013", "Catsup Heinz 397g", 28.00],
+    ["1014", "Azúcar Zulka 1kg", 27.00],
+    ["1015", "Sal La Fina 1kg", 14.00],
+    ["1016", "Cereal Kellogg's Zucaritas 240g", 52.00],
+    ["1017", "Avena Quaker 400g", 24.00],
+    ["1018", "Yogurt Yoplait Fresa 1L", 34.00],
+    ["1019", "Jamón Fud 250g", 39.00],
+    ["1020", "Queso Oaxaca 250g", 45.00],
+    ["1021", "Tortillas de Maíz 1kg", 22.00],
+    ["1022", "Galletas Marías Gamesa", 18.00],
+    ["1023", "Chocolate Abuelita 540g", 48.00],
+    ["1024", "Café Nescafé Clásico 100g", 64.00],
+    ["1025", "Agua Bonafont 1L", 14.00],
+    ["1026", "Cloro Cloralex 1L", 19.50],
+    ["1027", "Detergente Ariel 850g", 42.00],
+    ["1028", "Suavizante Ensueño 850ml", 35.00],
+    ["1029", "Papel Higiénico Regio 4 rollos", 44.00],
+    ["1030", "Jabón Zote Blanco", 16.00],
+    ["1031", "Shampoo Head & Shoulders 375ml", 79.00],
+    ["1032", "Pasta Dental Colgate 100ml", 32.00],
+    ["1033", "Cepillo Dental Oral-B", 18.00],
+    ["1034", "Desodorante Axe 150ml", 54.00],
+    ["1035", "Servilletas Pétalo 200 hojas", 26.00],
+    ["1036", "Toallas Femeninas Kotex 10 pzas", 38.00],
+    ["1037", "Refresco Sprite 2L", 34.00],
+    ["1038", "Jugo Del Valle 1L", 28.00],
+    ["1039", "Palomitas Act II Mantequilla", 18.00],
+    ["1040", "Gansito Marinela", 12.00]
+];
+
+let totalGeneral = 0;
+
+function buscarProducto(codigo){
+    return productos.find(p => p[0] === codigo);
+}
+
+function agregarProducto(){
+
+    let codigo = document.getElementById("codigo").value;
+    let cantidad = parseInt(document.getElementById("cantidad").value);
+
+    if(codigo === "" || isNaN(cantidad) || cantidad <= 0){
+        alert("Ingresa código válido y cantidad mayor a 0");
+        return;
+    }
+
+    let productoEncontrado = buscarProducto(codigo);
+
+    if(!productoEncontrado){
+        alert("Producto no encontrado");
+        return;
+    }
+
+    let nombre = productoEncontrado[1];
+    let precio = productoEncontrado[2];
+
+    let tabla = document.getElementById("tablaProductos");
+    let fila = tabla.insertRow();
+
+    let total = precio * cantidad;
+    totalGeneral += total;
+
+    fila.insertCell(0).innerText = nombre;
+    fila.insertCell(1).innerText = "$" + precio.toFixed(2);
+    fila.insertCell(2).innerText = cantidad;
+    fila.insertCell(3).innerText = "$" + total.toFixed(2);
+
+    document.getElementById("totalGeneral").innerText =
+        "$" + totalGeneral.toFixed(2);
+
+    document.getElementById("codigo").value = "";
+    document.getElementById("cantidad").value = "";
+}
+
+</script>
+
+</body>
+</html>
